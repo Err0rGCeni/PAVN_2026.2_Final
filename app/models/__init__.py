@@ -1,8 +1,8 @@
 # app/models/__init__.py
-"""Modelos SQLModel da aplicação.
+"""Modelos de tabela do banco de dados.
 
-Importar este pacote registra todas as tabelas em `SQLModel.metadata`, o que
-deve ocorrer antes de chamar `create_db_and_tables()`.
+Importar este pacote registra todas as tabelas no `SQLModel.metadata`,
+o que é necessário antes de chamar `create_db_and_tables()`.
 """
 
 from .generation_reading import GenerationReading, GenerationReadingBase

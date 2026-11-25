@@ -30,6 +30,8 @@ Navegadores bloqueiam requisições entre origens diferentes (portas distintas).
 
 ## Links
 
-- [main.py](main.py) - Executável por `uvicorn app.main:app --reload`
+- [main.py](./main.py) - Executável por `uvicorn app.main:app --reload`
+- [deps.py](./deps.py)
 - [db/](/app/db/README.md) - Configuração da engine e gerenciamento de sessões do banco de dados.
 - [models/](/app/models/README.md) - Entidades e mapeamento das tabelas do banco (SQLModel).
+- [routers/](/app/routers/README.md) - 

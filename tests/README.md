@@ -9,7 +9,7 @@ aliases:
 
 # tests/
 
-Testes unitários das camadas de banco de dados e modelos. Usam um SQLite em memória (fixture `session`), então não alteram o `solar.db`.
+Testes unitários do banco de dados, dos modelos e dos schemas. Usam um SQLite em memória por teste, então não alteram o `solar.db`.
 
 ## Execução
 
@@ -26,17 +26,19 @@ O `pytest.ini` já configura `pythonpath = .` e `testpaths = tests`.
 
 | Arquivo | O que cobre |
 | :--- | :--- |
-| `conftest.py` | Fixture `session` com banco em memória |
-| `test_models.py` | Relacionamento 1:N e exclusão em cascata |
-| `test_database.py` | Criação das tabelas e ciclo de vida da sessão |
+| `conftest.py` | Fixtures `engine` (SQLite em memória), `session` e `plant` |
+| `test_database.py` | Criação das tabelas, `PRAGMA foreign_keys`, caminho do banco e sessão |
+| `test_models.py` | Cascata (ORM e banco), FK inválida e leitura única por usina e dia |
+| `test_schemas.py` | Limites dos campos e rejeição de `null` nos `Update` |
+| `test_routers.py` | Rotas CRUD: 201, 204, 404, 409, 422, filtros e cascata pela API |
 
 ## Links
 
-```
 - [Banco de dados](../app/db/README.md)
 - [Modelos](../app/models/README.md)
-```
-
+- [Schemas](../app/schemas/README.md)
 - [conftest.py](conftest.py)
 - [test_database.py](test_database.py)
 - [test_models.py](test_models.py)
+- [test_schemas.py](test_schemas.py)
+- [test_routers.py](test_routers.py)

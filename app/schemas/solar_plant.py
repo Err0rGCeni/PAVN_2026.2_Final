@@ -1,0 +1,61 @@
+# app/schemas/solar_plant.py
+"""Schemas da usina solar (instalação fotovoltaica)."""
+
+from pydantic import field_validator
+from sqlmodel import Field, SQLModel
+
+from app.models import SolarPlantBase
+
+
+class SolarPlantCreate(SolarPlantBase):
+    """Dados necessários para cadastrar uma usina.
+
+    Herda de `SolarPlantBase` os campos `name`, `power_kwp`, `latitude`
+    e `longitude`, com suas validações.
+    """
+
+
+class SolarPlantUpdate(SQLModel):
+    """Dados para atualização parcial de uma usina.
+
+    Todos os campos são opcionais, mas nenhum aceita `null`: omita o campo
+    para mantê-lo. Ao aplicar a atualização, use
+    `model_dump(exclude_unset=True)` para alterar somente o que o cliente
+    enviou.
+
+    Attributes:
+        name: Novo nome da usina (1 a 100 caracteres).
+        power_kwp: Nova potência instalada, em kWp (maior que zero).
+        latitude: Nova latitude em graus decimais, entre -90 e 90.
+        longitude: Nova longitude em graus decimais, entre -180 e 180.
+    """
+
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    power_kwp: float | None = Field(default=None, gt=0)
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+
+    @field_validator("name", "power_kwp", "latitude", "longitude")
+    @classmethod
+    def reject_null(cls, value: object) -> object:
+        """Impede que campos obrigatórios sejam limpos com `null`.
+
+        Só é executado quando o campo é enviado; o valor padrão não passa
+        por aqui.
+
+        Raises:
+            ValueError: se o cliente enviar `null` explicitamente.
+        """
+        if value is None:
+            raise ValueError("este campo não pode ser nulo")
+        return value
+
+
+class SolarPlantRead(SolarPlantBase):
+    """Usina devolvida pela API.
+
+    Attributes:
+        id: Identificador único da usina.
+    """
+
+    id: int

@@ -1,31 +1,22 @@
 # tests/test_database.py
 """Testes da configuração do banco de dados."""
-from collections.abc import Iterator
 
 import pytest
 from sqlalchemy import inspect
-from sqlalchemy.pool import StaticPool
-from sqlmodel import Session, create_engine
+from sqlalchemy.engine import Engine
+from sqlmodel import Session
 
-import app.models   # noqa: F401  (registra as tabelas no metadata)
 from app.db import database
 
 
-@pytest.fixture(name="memory_engine")   # ambiente preparado para testes rodarem
-def memory_engine_fixture(monkeypatch: pytest.MonkeyPatch) -> Iterator[object]:
-    """Substitui o engine do módulo por um SQLite em memória."""
-    engine = create_engine(
-        "sqlite://",
-        # Permite que a mesma conexão em memória seja compartilhada entre threads do teste
-        connect_args={"check_same_thread": False},
-        # Mantém o banco vivo na RAM até o fim do teste
-        poolclass=StaticPool,
-    )
+@pytest.fixture(name="memory_engine")
+def memory_engine_fixture(engine: Engine, monkeypatch: pytest.MonkeyPatch) -> Engine:
+    """Substitui o engine do módulo pelo SQLite em memória da fixture `engine`."""
     monkeypatch.setattr(database, "engine", engine)
-    yield engine
+    return engine
 
 
-def test_create_db_and_tables_creates_both_tables(memory_engine) -> None:
+def test_create_db_and_tables_creates_both_tables(memory_engine: Engine) -> None:
     database.create_db_and_tables()
 
     table_names = inspect(memory_engine).get_table_names()
@@ -33,17 +24,31 @@ def test_create_db_and_tables_creates_both_tables(memory_engine) -> None:
     assert "generation_reading" in table_names
 
 
-def test_create_db_and_tables_is_idempotent(memory_engine) -> None:
-    """Garante idempotência: rodar a criação duas vezes não quebra o banco."""
+def test_create_db_and_tables_is_idempotent(memory_engine: Engine) -> None:
+    """Rodar a criação duas vezes não deve levantar erro."""
     database.create_db_and_tables()
-    database.create_db_and_tables()  # não deve levantar erro
+    database.create_db_and_tables()
 
-# Teste do generator entregando uma conexão de sessão (next) e fechando-a ao final do uso (next).
-def test_get_session_yields_session_and_closes(memory_engine) -> None:
+
+def test_foreign_keys_are_enabled(memory_engine: Engine) -> None:
+    with memory_engine.connect() as connection:
+        assert connection.exec_driver_sql("PRAGMA foreign_keys").scalar() == 1
+
+
+def test_sqlite_file_path_is_absolute() -> None:
+    """O banco não deve depender do diretório onde o uvicorn é executado."""
+    assert database.SQLITE_FILE_PATH.is_absolute()
+
+
+def test_get_session_yields_one_session_bound_to_engine(memory_engine: Engine) -> None:
+    """O gerador entrega uma única sessão e termina em seguida.
+
+    O fechamento da sessão é garantido pelo bloco `with` de `get_session`.
+    """
     generator = database.get_session()
     session = next(generator)
 
     assert isinstance(session, Session)
-    # Verifica se o bloco 'with' interno da sessão foi encerrado corretamente
+    assert session.get_bind() is memory_engine
     with pytest.raises(StopIteration):
         next(generator)

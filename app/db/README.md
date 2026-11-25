@@ -1,45 +1,45 @@
 ---
-title: db/
+title: app/db/
 tags:
-  - db
+  - backend
+  - database
   - sqlite
-  - sqlmodel
 aliases:
   - Banco de dados
 ---
 
-# `db/`
+# app/db/
 
-Camada de acesso ao banco de dados. Concentra a configuração do SQLite (`solar.db`), a criação das tabelas e a dependência `get_session`, injetada nas rotas do FastAPI.
+Configuração do banco **SQLite** usado pela API.
 
-## Visão geral
+## O que tem aqui
 
 | Item | Descrição |
-| --- | --- |
-| Banco | SQLite (arquivo `solar.db`, criado no diretório de execução) |
-| ORM | SQLModel (sobre SQLAlchemy) |
-| Arquivo principal | [`database.py`](database.py) |
+| :--- | :--- |
+| `engine` | Conexão com `solar.db`, sempre na raiz do backend |
+| `create_db_and_tables()` | Cria as tabelas registradas; chamada no `lifespan` |
+| `get_session()` | Gerador de sessão por requisição |
+| `_enable_sqlite_foreign_keys` | Listener que executa `PRAGMA foreign_keys=ON` em toda conexão |
 
-## Notas Conceituais
+## Pontos importantes
 
-### 1. Engine
+- **Chaves estrangeiras.** O SQLite ignora FKs por padrão. O listener as ativa em qualquer engine do processo, inclusive nos testes. Sem ele, uma leitura com `solar_plant_id` inexistente seria gravada.
+- **Caminho fixo.** O arquivo `solar.db` não depende do diretório em que o servidor é iniciado.
+- **Log de SQL.** Desligado por padrão. Ative com a variável de ambiente `SQL_ECHO=1`.
+- **Sem migrações.** `create_all` não altera tabelas existentes. Ao mudar um modelo, apague o `solar.db` local.
 
-O `engine` (criado via `create_engine`) é o objeto central que gerencia a comunicação de baixo nível com o banco de dados. Ele não executa consultas diretamente — esse é o papel da `Session` —, mas funciona como uma **fábrica de conexões** que sabe onde o banco está (`SQLITE_URL`) e como traduzir comandos Python para o dialeto SQL específico (SQLite).
+## Uso nas rotas
 
-- **Ciclo de vida:** É criado uma única vez na inicialização do módulo e compartilhado por toda a aplicação.
-- **Diferença para `Session`:** O `engine` é a infraestrutura permanente de conexão; a `Session` é uma conversa temporária aberta sobre essa infraestrutura para ler ou gravar dados em uma requisição específica.
+Use o alias definido em `app/api/deps.py`:
 
-### 2. Dependência FastAPI
+```python
+from app.api.deps import SessionDep
 
-O **FastAPI** executa o gerador até o `yield` antes de entrar na rota, injeta a `session` no endpoint e, assim que a resposta é enviada (mesmo se der erro), retoma o gerador para sair do bloco `with` e fechar a conexão.
-
-## Componentes
-
-- `engine`: conexão com o banco. Usa `check_same_thread=False`, porque o FastAPI atende requisições em threads diferentes, e `echo=True` para logar o SQL (desativar em produção).
-- `create_db_and_tables()`: cria as tabelas de todos os modelos SQLModel já importados. Tabelas existentes não são alteradas.
-- `get_session()`: gerador que fornece uma `Session` por requisição e a fecha ao final.
+@router.get("/solar-plants")
+def list_plants(session: SessionDep) -> list[SolarPlantRead]:
+    ...
+```
 
 ## Links
 
-- [database.py](database.py) - Configuração da conexão com o banco de dados SQLite.
-- [main.py](../main.py) - `lifespan` chama `create_db_and_tables`
+- [database.py](database.py)

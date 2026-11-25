@@ -1,8 +1,10 @@
 # app/models/generation_reading.py
-"""Modelo da leitura de geração de energia de uma usina."""
+"""Modelo da leitura de geração de energia."""
+
 from datetime import date
 from typing import TYPE_CHECKING, Optional
 
+from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, Relationship, SQLModel
 
 if TYPE_CHECKING:
@@ -10,40 +12,45 @@ if TYPE_CHECKING:
 
 
 class GenerationReadingBase(SQLModel):
-    """Campos compartilhados entre a tabela e os schemas da API.
+    """Campos comuns da leitura, compartilhados entre a tabela e os schemas.
+
+    As restrições só são validadas quando a classe **não** é uma tabela
+    (por exemplo, em `GenerationReadingCreate`).
 
     Attributes:
-        reading_date: Data da leitura.
-        energy_kwh: Energia gerada na data, em kWh (não negativa).
-        notes: Observações livres (opcional), como "dia nublado".
+        reading_date: Dia a que a leitura se refere.
+        energy_kwh: Energia gerada no dia, em kWh (não negativa).
+        notes: Observações livres (até 500 caracteres).
     """
 
-    reading_date: date = Field(index=True, description="Data da leitura")
-    energy_kwh: float = Field(ge=0, description="Energia gerada na data, em kWh")
-    notes: str | None = Field(default=None, description="Observações livres")
+    reading_date: date
+    energy_kwh: float = Field(ge=0)
+    notes: str | None = Field(default=None, max_length=500)
 
 
 class GenerationReading(GenerationReadingBase, table=True):
-    """Leitura de geração de energia de uma usina em uma data.
+    """Tabela `generation_reading`.
+
+    Cada usina pode ter no máximo uma leitura por dia, garantido pela
+    restrição única `uq_reading_plant_date`.
 
     Attributes:
-        id: Identificador único, gerado pelo banco.
-        solar_plant_id: Chave estrangeira para `solar_plant.id`.
-        solar_plant: Usina à qual a leitura pertence.
-
-    Os demais campos (`reading_date`, `energy_kwh`, `notes`) são herdados
-    de `GenerationReadingBase`.
+        id: Chave primária, gerada pelo banco.
+        solar_plant_id: Usina dona da leitura. A leitura é excluída junto
+            com a usina, tanto pelo ORM quanto pelo próprio banco.
+        solar_plant: Objeto da usina relacionada.
     """
 
     __tablename__ = "generation_reading"  # type: ignore[assignment]
-
-    id: int | None = Field(default=None, primary_key=True)
-    solar_plant_id: int | None = Field(
-        default=None,
-        foreign_key="solar_plant.id",
-        index=True,
-        nullable=False,
+    __table_args__ = (
+        UniqueConstraint("solar_plant_id", "reading_date", name="uq_reading_plant_date"),
     )
 
-    # Optional["..."] para referência adiantada.
-    solar_plant: Optional["SolarPlant"] = Relationship(back_populates="readings")
+    id: int | None = Field(default=None, primary_key=True)
+    solar_plant_id: int = Field(foreign_key="solar_plant.id", ondelete="CASCADE")
+
+    # `Optional[...]` em vez de `"SolarPlant" | None`: o Python avalia a
+    # anotação em tempo de execução, e `str | None` gera TypeError.
+    solar_plant: Optional["SolarPlant"] = Relationship(  # noqa: UP045
+        back_populates="readings",
+    )

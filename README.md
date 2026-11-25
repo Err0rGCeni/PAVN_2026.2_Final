@@ -1,7 +1,8 @@
 ---
 title: backend/
 tags:
-  - main backend
+  - root
+  - backend
 aliases:
   - backend
 ---
@@ -39,5 +40,6 @@ Relacionamento 1:N - 1 Instalação está para N leituras.
 
 ## Links
 
-- [[app/README|app/]]
-- [[tests/README|tests/]]
+- [solar.db](solar.db)
+- [app/](./app/README.md)
+- [tests/](./tests/README.md)
