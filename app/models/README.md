@@ -8,7 +8,7 @@ aliases:
   - Modelos
 ---
 
-# models/
+# `models/`
 
 Modelos SQLModel da aplicação. Cada classe com `table=True` representa uma tabela do SQLite; juntas, formam um relacionamento **1:N** (uma usina possui várias leituras).
 
@@ -57,14 +57,26 @@ Tabela `generation_reading`.
 | `notes`          | `str \| None` | Opcional                      | Ex.: `"dia nublado"`                 |
 | `solar_plant_id` | `int`         | FK → `solar_plant.id`, indexado | Usina dona da leitura              |
 
-## Observações
+## Notas Conceituais
 
-- A exclusão em cascata (usina → leituras) é feita pelo ORM ao excluir a usina **pela sessão**. O SQLite não aplica chaves estrangeiras por padrão.
-- `SolarPlantBase` e `GenerationReadingBase` concentram os campos e validações para serem reutilizados pela camada da API (etapa seguinte).
-- Importar o pacote `app.models` registra as tabelas, necessário antes de `create_db_and_tables()`.
+### 1. Herança `*Base` + `table=True`
+
+As classes `*Base` (`SolarPlantBase` e `GenerationReadingBase`) concentram apenas os campos de negócio e suas regras de validação (`Field(gt=0)`, `ge=-90`, etc.). As classes filhas com `table=True` adicionam a chave primária (`id`) e os relacionamentos. Na camada de `schemas/`, essas mesmas bases serão reutilizadas para validar requisições da API sem duplicar regras.
+
+### 2. Importação Circular e Referência Adiantada (`TYPE_CHECKING`)
+
+Como `SolarPlant` referencia `GenerationReading` e vice-versa, um `import` direto causaria um ciclo infinito. O bloco `if TYPE_CHECKING:` permite que o editor faça o *autocomplete* e a checagem de tipos sem executar o import em tempo de execução. Nesses casos, o relacionamento usa o nome da classe entre aspas (`Optional["SolarPlant"]`), pois o SQLAlchemy ainda não permite a sintaxe `"SolarPlant" | None`.
+
+### 3. Exclusão em Cascata no ORM
+
+A exclusão automática das leituras ao apagar uma usina (`cascade="all, delete-orphan"`) é executada pelo SQLAlchemy/SQLModel **via sessão Python**, já que o SQLite não aplica restrições de chave estrangeira por padrão.
+
+### 4. Registro no `metadata`
+
+Importar o pacote `app.models` (via [`__init__.py`](__init__.py)) carrega ambas as tabelas no `SQLModel.metadata`, passo obrigatório antes de chamar `create_db_and_tables()`.
 
 ## Links
 
-- [solar_plant.py](solar_plant.py)
-- [generation_reading.py](generation_reading.py)
-- [Banco de dados (`db/`)](../db/README.md)
+- [`solar_plant.py`](solar_plant.py) — Definição de `SolarPlantBase` e `SolarPlant`.
+- [`generation_reading.py`](generation_reading.py) — Definição de `GenerationReadingBase` e `GenerationReading`.
+- [`db/README.md`](../db/README.md) — Camada que cria as tabelas registradas por estes modelos.

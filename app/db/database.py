@@ -4,15 +4,13 @@
 Define o engine do SQLModel, a criação das tabelas e a dependência
 de sessão utilizada pelos endpoints do FastAPI.
 """
+
 from collections.abc import Iterator
 
 from sqlmodel import Session, SQLModel, create_engine
 
 SQLITE_FILE_NAME: str = "solar.db"
-"""Nome do arquivo do banco, criado no diretório de execução da aplicação."""
-
 SQLITE_URL: str = f"sqlite:///{SQLITE_FILE_NAME}"
-"""URL de conexão no formato esperado pelo SQLAlchemy."""
 
 engine = create_engine(
     SQLITE_URL,
@@ -22,7 +20,6 @@ engine = create_engine(
     # TODO: desativar o log de SQL em produção.
     echo=True,
 )
-"""Engine compartilhado por toda a aplicação."""
 
 
 def create_db_and_tables() -> None:

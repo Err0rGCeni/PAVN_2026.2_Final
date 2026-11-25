@@ -17,7 +17,7 @@ A partir da raiz do backend, com o ambiente virtual ativo:
 
 ```bash
 pip install -r requirements.txt
-pytest -v -s
+pytest -v
 ```
 
 O `pytest.ini` já configura `pythonpath = .` e `testpaths = tests`.
@@ -32,5 +32,11 @@ O `pytest.ini` já configura `pythonpath = .` e `testpaths = tests`.
 
 ## Links
 
+```
 - [Banco de dados](../app/db/README.md)
 - [Modelos](../app/models/README.md)
+```
+
+- [conftest.py](conftest.py)
+- [test_database.py](test_database.py)
+- [test_models.py](test_models.py)

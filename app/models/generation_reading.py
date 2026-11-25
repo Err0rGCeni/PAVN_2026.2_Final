@@ -38,7 +38,12 @@ class GenerationReading(GenerationReadingBase, table=True):
     __tablename__ = "generation_reading"  # type: ignore[assignment]
 
     id: int | None = Field(default=None, primary_key=True)
-    solar_plant_id: int = Field(foreign_key="solar_plant.id", index=True)
+    solar_plant_id: int | None = Field(
+        default=None,
+        foreign_key="solar_plant.id",
+        index=True,
+        nullable=False,
+    )
 
     # Optional["..."] para referência adiantada.
     solar_plant: Optional["SolarPlant"] = Relationship(back_populates="readings")

@@ -1,8 +1,9 @@
 ---
-title:
-  - backend/
+title: backend/
+tags:
+  - main backend
 aliases:
-  - db
+  - backend
 ---
 # Backend - Python
 
