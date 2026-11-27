@@ -11,6 +11,7 @@ from .generation_reading import (
     GenerationReadingUpdate,
 )
 from .solar_plant import SolarPlantCreate, SolarPlantRead, SolarPlantUpdate
+from .solar_radiation import DailySolarRadiation, SolarRadiationRead
 
 __all__ = [
     "GenerationReadingCreate",
@@ -19,4 +20,6 @@ __all__ = [
     "SolarPlantCreate",
     "SolarPlantRead",
     "SolarPlantUpdate",
+    "DailySolarRadiation",
+    "SolarRadiationRead"
 ]

@@ -1,14 +1,15 @@
 # app/schemas/solar_plant.py
-"""Schemas da usina solar (instalação fotovoltaica)."""
+"""Schemas da instalação fotovoltaica."""
 
 from pydantic import field_validator
 from sqlmodel import Field, SQLModel
 
 from app.models import SolarPlantBase
+from app import messages
 
 
 class SolarPlantCreate(SolarPlantBase):
-    """Dados necessários para cadastrar uma usina.
+    """Dados necessários para cadastrar uma instalação.
 
     Herda de `SolarPlantBase` os campos `name`, `power_kwp`, `latitude`
     e `longitude`, com suas validações.
@@ -16,7 +17,7 @@ class SolarPlantCreate(SolarPlantBase):
 
 
 class SolarPlantUpdate(SQLModel):
-    """Dados para atualização parcial de uma usina.
+    """Dados para atualização parcial de uma instalação.
 
     Todos os campos são opcionais, mas nenhum aceita `null`: omita o campo
     para mantê-lo. Ao aplicar a atualização, use
@@ -24,7 +25,7 @@ class SolarPlantUpdate(SQLModel):
     enviou.
 
     Attributes:
-        name: Novo nome da usina (1 a 100 caracteres).
+        name: Novo nome da instalação (1 a 100 caracteres).
         power_kwp: Nova potência instalada, em kWp (maior que zero).
         latitude: Nova latitude em graus decimais, entre -90 e 90.
         longitude: Nova longitude em graus decimais, entre -180 e 180.
@@ -47,15 +48,15 @@ class SolarPlantUpdate(SQLModel):
             ValueError: se o cliente enviar `null` explicitamente.
         """
         if value is None:
-            raise ValueError("este campo não pode ser nulo")
+            raise ValueError(messages.VALIDATION_NOT_NULL)
         return value
 
 
 class SolarPlantRead(SolarPlantBase):
-    """Usina devolvida pela API.
+    """instalação devolvida pela API.
 
     Attributes:
-        id: Identificador único da usina.
+        id: Identificador único da instalação.
     """
 
     id: int

@@ -31,14 +31,14 @@ class GenerationReadingBase(SQLModel):
 class GenerationReading(GenerationReadingBase, table=True):
     """Tabela `generation_reading`.
 
-    Cada usina pode ter no máximo uma leitura por dia, garantido pela
+    Cada instalação pode ter no máximo uma leitura por dia, garantido pela
     restrição única `uq_reading_plant_date`.
 
     Attributes:
         id: Chave primária, gerada pelo banco.
-        solar_plant_id: Usina dona da leitura. A leitura é excluída junto
-            com a usina, tanto pelo ORM quanto pelo próprio banco.
-        solar_plant: Objeto da usina relacionada.
+        solar_plant_id: Instalação dona da leitura. A leitura é excluída junto
+            com a instalação, tanto pelo ORM quanto pelo próprio banco.
+        solar_plant: Objeto da instalação relacionada.
     """
 
     __tablename__ = "generation_reading"  # type: ignore[assignment]

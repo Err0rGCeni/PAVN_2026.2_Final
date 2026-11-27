@@ -7,6 +7,7 @@ from pydantic import field_validator
 from sqlmodel import Field, SQLModel
 
 from app.models import GenerationReadingBase
+from app import messages
 
 
 class GenerationReadingCreate(GenerationReadingBase):
@@ -14,10 +15,10 @@ class GenerationReadingCreate(GenerationReadingBase):
 
     Herda de `GenerationReadingBase` os campos `reading_date`,
     `energy_kwh` e `notes`, com suas validações. Como as leituras têm
-    rota própria (`/generation-readings`), a usina é informada no corpo.
+    rota própria (`/generation-readings`), a instalação é informada no corpo.
 
     Attributes:
-        solar_plant_id: Identificador da usina à qual a leitura pertence.
+        solar_plant_id: Identificador da instalação à qual a leitura pertence.
     """
 
     solar_plant_id: int
@@ -26,7 +27,7 @@ class GenerationReadingCreate(GenerationReadingBase):
 class GenerationReadingUpdate(SQLModel):
     """Dados para atualização parcial de uma leitura.
 
-    Todos os campos são opcionais. A usina da leitura não pode ser alterada.
+    Todos os campos são opcionais. A instalação da leitura não pode ser alterada.
     `reading_date` e `energy_kwh` não aceitam `null`; `notes` aceita, o que
     permite limpar as observações. Use `model_dump(exclude_unset=True)`
     para alterar somente o que o cliente enviou.
@@ -53,7 +54,7 @@ class GenerationReadingUpdate(SQLModel):
             ValueError: se o cliente enviar `null` explicitamente.
         """
         if value is None:
-            raise ValueError("este campo não pode ser nulo")
+            raise ValueError(messages.VALIDATION_NOT_NULL)
         return value
 
 
@@ -62,7 +63,7 @@ class GenerationReadingRead(GenerationReadingBase):
 
     Attributes:
         id: Identificador único da leitura.
-        solar_plant_id: Identificador da usina à qual a leitura pertence.
+        solar_plant_id: Identificador da instalação à qual a leitura pertence.
     """
 
     id: int

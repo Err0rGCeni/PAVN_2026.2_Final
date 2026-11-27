@@ -65,7 +65,7 @@ def create_db_and_tables() -> None:
 def get_session() -> Iterator[Session]:
     """Fornece uma sessão do banco de dados por requisição.
 
-    Pensada para uso como dependência do FastAPI (veja `app.api.deps.SessionDep`).
+    Pensada para uso como dependência do FastAPI (`app.deps.SessionDep`).
     A sessão é fechada automaticamente ao fim da requisição.
 
     Yields:

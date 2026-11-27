@@ -1,5 +1,5 @@
 # tests/test_routers.py
-"""Testes das rotas CRUD de usinas e leituras."""
+"""Testes das rotas CRUD de instalações e leituras."""
 
 from collections.abc import Callable
 from datetime import date

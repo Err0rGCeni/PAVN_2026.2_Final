@@ -31,7 +31,7 @@ def engine_fixture() -> Iterator[Engine]:
 
 @pytest.fixture(name="make_reading")
 def make_reading_fixture(plant: SolarPlant) -> Callable[..., GenerationReading]:
-    """Fornece uma função que cria leituras, por padrão vinculadas à usina `plant`."""
+    """Fornece uma função que cria leituras, por padrão vinculadas à instalação `plant`."""
     assert plant.id is not None  # restringe `int | None` para `int`
     plant_id = plant.id
 
@@ -59,7 +59,7 @@ def session_fixture(engine: Engine) -> Iterator[Session]:
 
 @pytest.fixture(name="plant")
 def plant_fixture(session: Session) -> SolarPlant:
-    """Cadastra e devolve uma usina de exemplo."""
+    """Cadastra e devolve uma instalação de exemplo."""
     plant = SolarPlant(name="Bloco C", power_kwp=5.0, latitude=-3.73, longitude=-38.52)
     session.add(plant)
     session.commit()

@@ -16,8 +16,9 @@ from app.schemas import (
     GenerationReadingRead,
     GenerationReadingUpdate,
 )
+from app import messages
 
-router = APIRouter(prefix="/generation-readings", tags=["Leituras"])
+router = APIRouter(prefix="/generation-readings", tags=[messages.TAG_GENERATION_READINGS])
 
 
 def get_reading_or_404(session: Session, reading_id: int) -> GenerationReading:
@@ -28,7 +29,7 @@ def get_reading_or_404(session: Session, reading_id: int) -> GenerationReading:
     """
     reading = session.get(GenerationReading, reading_id)
     if reading is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "Leitura não encontrada")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, messages.READING_NOT_FOUND)
     return reading
 
 
@@ -36,7 +37,7 @@ def save_reading(session: Session, reading: GenerationReading) -> GenerationRead
     """Grava a leitura e devolve o registro atualizado.
 
     Raises:
-        HTTPException: 409 se a usina já tiver uma leitura na mesma data.
+        HTTPException: 409 se a instalação já tiver uma leitura na mesma data.
     """
     session.add(reading)
     try:
@@ -44,7 +45,7 @@ def save_reading(session: Session, reading: GenerationReading) -> GenerationRead
     except IntegrityError as error:
         session.rollback()
         raise HTTPException(
-            status.HTTP_409_CONFLICT, "Esta usina já possui uma leitura nesta data"
+            status.HTTP_409_CONFLICT, messages.READING_DUPLICATE_DATE
         ) from error
     session.refresh(reading)
     return reading
@@ -54,9 +55,11 @@ def save_reading(session: Session, reading: GenerationReading) -> GenerationRead
 def create_generation_reading(
     reading_in: GenerationReadingCreate, session: SessionDep
 ) -> GenerationReading:
-    """Registra a leitura diária de uma usina."""
+    """Registra a leitura diária de uma instalação."""
     if session.get(SolarPlant, reading_in.solar_plant_id) is None:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Usina informada não existe")
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, messages.READING_PLANT_NOT_FOUND
+        )
 
     reading = GenerationReading.model_validate(reading_in)
     return save_reading(session, reading)
@@ -71,11 +74,10 @@ def list_generation_readings(
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 100,
 ) -> Sequence[GenerationReading]:
-    """Lista as leituras em ordem de data, com filtros opcionais por usina e período."""
+    """Lista as leituras em ordem de data, com filtros opcionais por instalação e período."""
     if start_date is not None and end_date is not None and start_date > end_date:
         raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_CONTENT,
-            "start_date deve ser anterior ou igual a end_date",
+            status.HTTP_422_UNPROCESSABLE_CONTENT, messages.READING_INVERTED_PERIOD
         )
 
     statement = select(GenerationReading)

@@ -1,5 +1,5 @@
 # tests/test_models.py
-"""Testes das tabelas, restrições e relacionamento entre usina e leituras."""
+"""Testes das tabelas, restrições e relacionamento entre instalação e leituras."""
 
 from collections.abc import Callable
 from datetime import date

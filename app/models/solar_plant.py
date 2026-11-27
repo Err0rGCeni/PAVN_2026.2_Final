@@ -1,5 +1,5 @@
 # app/models/solar_plant.py
-"""Modelo da usina solar (instalação fotovoltaica)."""
+"""Modelo da instalação fotovoltaica."""
 
 from typing import TYPE_CHECKING
 
@@ -10,13 +10,13 @@ if TYPE_CHECKING:
 
 
 class SolarPlantBase(SQLModel):
-    """Campos comuns da usina, compartilhados entre a tabela e os schemas.
+    """Campos comuns da instalação, compartilhados entre a tabela e os schemas.
 
     As restrições só são validadas quando a classe **não** é uma tabela
     (por exemplo, em `SolarPlantCreate`).
 
     Attributes:
-        name: Nome de identificação da usina (1 a 100 caracteres).
+        name: Nome de identificação da instalação (1 a 100 caracteres).
         power_kwp: Potência instalada, em kWp (maior que zero).
         latitude: Latitude em graus decimais, entre -90 e 90.
         longitude: Longitude em graus decimais, entre -180 e 180.
@@ -33,7 +33,7 @@ class SolarPlant(SolarPlantBase, table=True):
 
     Attributes:
         id: Chave primária, gerada pelo banco.
-        readings: Leituras de geração da usina. São excluídas junto com ela.
+        readings: Leituras de geração da instalação. São excluídas junto com ela.
     """
 
     __tablename__ = "solar_plant"  # type: ignore[assignment]

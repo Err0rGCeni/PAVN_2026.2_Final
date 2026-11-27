@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app import models  # noqa: F401  (registra as tabelas no metadata do SQLModel)
+from app import messages, models  # noqa: F401  (registra as tabelas no metadata do SQLModel)
 from app.db import create_db_and_tables
 from app.routers import api_router
 
@@ -39,12 +39,12 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """
     create_db_and_tables()
     yield
-    logger.info("~=~= Encerrando a aplicação...~=~=")
+    logger.info(messages.LOG_SHUTDOWN)
 
 
 app = FastAPI(
-    title="Monitoramento de Geração Solar",
-    description="API para cadastro de usinas fotovoltaicas e registro da geração",
+    title=messages.API_TITLE,
+    description=messages.API_DESCRIPTION,
     version="0.1.0",
     lifespan=lifespan
 )
@@ -65,4 +65,4 @@ def health_check() -> dict[str, str]:
     Returns:
         dict[str, str]: mensagem de status da API.
     """
-    return {"status": "API de Monitoramento Solar ativa"}
+    return {"status": messages.API_HEALTH_STATUS}
