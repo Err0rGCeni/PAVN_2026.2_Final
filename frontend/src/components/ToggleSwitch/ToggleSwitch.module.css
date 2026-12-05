@@ -1,0 +1,96 @@
+/**
+ * @file components/ToggleSwitch/ToggleSwitch.module.css
+ * Interruptor de tema.
+ *
+ * O checkbox nativo controla o visual por meio do combinador `+`.
+ */
+
+/**
+ * @section Contêiner
+ * Rótulo clicável.
+ */
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/**
+ * @section Checkbox
+ * Escondido visualmente, mas acessível por teclado.
+ */
+.input {
+  position: absolute;
+  opacity: 0;
+}
+
+/**
+ * @section Trilho e botão
+ * `.thumb::before` desenha o ícone do tema claro.
+ */
+.track {
+  display: flex;
+  align-items: center;
+  width: 3rem;
+  height: 2rem;
+  background: #aaa;
+  border-radius: 999px;
+  padding: 0.2rem;
+  transition: background 0.2s;
+}
+
+.thumb {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.thumb::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: #111; /* Cor do ícone Light */
+  
+  /* Recorta o fundo no formato do SVG */
+  mask: url('../../assets/light_mode_symbol.svg') no-repeat center / contain;
+  -webkit-mask: url('../../assets/light_mode_symbol.svg') no-repeat center / contain;
+  
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+/**
+ * @section Ligado
+ * Desloca o botão e troca o ícone para o do tema escuro.
+ */
+.input:checked + .track {
+  background: #555;
+}
+
+.input:checked + .track .thumb {
+  background: #111;
+  transform: translateX(1.4rem);
+}
+
+.input:checked + .track .thumb::before {
+  background-color: #eee; /* Cor do ícone Dark */
+  mask-image: url('../../assets/dark_mode_symbol.svg');
+  -webkit-mask-image: url('../../assets/dark_mode_symbol.svg');
+  transform: rotate(360deg);
+}
+
+/**
+ * @section Foco
+ * Contorno para navegação por teclado.
+ */
+.input:focus-visible + .track {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

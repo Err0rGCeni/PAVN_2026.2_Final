@@ -1,0 +1,60 @@
+/**
+ * @file styles/global.css
+ * Estilos globais e tokens de tema.
+ *
+ * Define as variáveis CSS usadas por todos os módulos.
+ */
+
+/**
+ * @section Tema claro
+ * Padrão. Tokens: `--bg` (fundo), `--surface` (cartões), `--text`, `--border`,
+ * `--success`, `--danger` e `--warning`.
+ */
+:root {
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --text: #111827;
+  --border: #e5e7eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  color-scheme: light;
+}
+
+/**
+ * @section Tema escuro
+ * Ativado por `<html data-theme="dark">`; os tokens de estado são herdados.
+ */
+:root[data-theme="dark"] {
+  --bg: #111827;
+  --surface: #1f2937;
+  --text: #f9fafb;
+  --border: #374151;
+  color-scheme: dark;
+}
+
+/**
+ * @section Base
+ * Centraliza a aplicação e suaviza a troca de tema.
+ */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+/**
+ * @section Raiz
+ * Ocupa a largura disponível; o limite de 1440px fica em `.app`.
+ */
+#root {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

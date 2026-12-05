@@ -1,0 +1,62 @@
+/**
+ * @file components/SolarRadiationPanel/SolarRadiationPanel.module.css
+ * Tabela de radiação solar.
+ *
+ * Usado por `SolarRadiationPanel.tsx`.
+ */
+
+/**
+ * @section Painel
+ * Contêiner e título.
+ */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/**
+ * @section Tabela
+ * Rola quando não cabe na tela.
+ */
+.tableWrapper {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+/**
+ * @section Nota
+ * Explicação abaixo da tabela.
+ */
+.message {
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}

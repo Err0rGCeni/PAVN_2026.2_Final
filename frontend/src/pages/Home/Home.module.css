@@ -1,0 +1,70 @@
+/**
+ * @file pages/Home/Home.module.css
+ * Layout da página inicial.
+ *
+ * Usado por `Home.tsx`.
+ */
+
+/**
+ * @section Contêiner
+ * Empilha painel, avisos, instalações e gráfico.
+ */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/**
+ * @section Instalações
+ * Título e grade responsiva de cartões.
+ */
+.sectionTitle {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.plantsGrid {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+/**
+ * @section Avisos
+ * Retorno das operações.
+ */
+.errorMessage,
+.successMessage {
+  margin: 0;
+  font-weight: 600;
+}
+
+.errorMessage {
+  color: var(--danger);
+}
+
+.successMessage {
+  color: var(--success);
+}
+
+/**
+ * @section Telas estreitas
+ * Ajustes para larguras de até 424px.
+ */
+@media (max-width: 424px) {
+  .container {
+    gap: 1.25rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .plantsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+}

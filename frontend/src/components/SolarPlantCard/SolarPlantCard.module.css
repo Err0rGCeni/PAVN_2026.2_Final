@@ -1,0 +1,99 @@
+/**
+ * @file components/SolarPlantCard/SolarPlantCard.module.css
+ * Cartão de uma instalação.
+ *
+ * Usado por `SolarPlantCard.tsx`.
+ */
+
+/**
+ * @section Cartão
+ * `min-width: 0` permite encolher dentro da grade.
+ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/**
+ * @section Cabeçalho
+ * Nome, coordenadas e selo de potência.
+ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.coords {
+  display: block;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+.badge {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/**
+ * @section Leituras
+ * Título e lista de leituras.
+ */
+.readingsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+/**
+ * @section Telas estreitas
+ * Ajustes para larguras de até 424px.
+ */
+@media (max-width: 424px) {
+  .card {
+    padding: 0.875rem;
+    gap: 0.75rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .coords {
+    font-size: 0.75rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+}

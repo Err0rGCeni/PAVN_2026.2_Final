@@ -1,0 +1,19 @@
+/**
+ * @file components/PlotlyChart/PlotlyChart.module.css
+ * Moldura dos gráficos.
+ *
+ * O fundo é branco nos dois temas, pois o Plotly não herda o tema.
+ */
+
+/**
+ * @section Contêiner
+ * Borda arredondada em volta do gráfico.
+ */
+.chart {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}

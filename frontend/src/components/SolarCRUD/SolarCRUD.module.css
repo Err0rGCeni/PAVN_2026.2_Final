@@ -1,0 +1,273 @@
+/**
+ * @file components/SolarCRUD/SolarCRUD.module.css
+ * Painel de operações CRUD.
+ *
+ * Compartilhado pelos componentes da pasta `SolarCRUD`.
+ */
+
+/**
+ * @section Painel
+ * Contêiner e cabeçalho.
+ */
+.crud {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/**
+ * @section Abas
+ * Seleção de entidade e operação; `.tabDanger` destaca a exclusão.
+ */
+.tabGroup {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.tab,
+.tabActive,
+.tabDanger {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tabActive {
+  background: var(--surface);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.tabDanger {
+  background: var(--danger);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/**
+ * @section Formulários
+ * Estrutura compartilhada dos formulários internos.
+ */
+.wrapper,
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.inlineForm {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.875rem;
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.875rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.inlineField {
+  composes: field;
+  flex: 1;
+  max-width: 260px;
+}
+
+.field span {
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.625rem;
+  font: inherit;
+  min-width: 0;
+}
+
+/**
+ * @section Botões de envio
+ * Primário e de exclusão.
+ */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submitButton,
+.submitDanger {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submitButton {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.submitDanger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+/**
+ * @section Resultado da consulta
+ * Registro encontrado ou aviso.
+ */
+.resultBox {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.resultText,
+.notFound {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.notFound {
+  opacity: 0.75;
+}
+
+/**
+ * @section Telas estreitas
+ * Ajustes para larguras de até 424px.
+ */
+@media (max-width: 424px) {
+  .crud {
+    padding: 0.875rem;
+    gap: 1rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .tabGroup {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+
+  .tab,
+  .tabActive,
+  .tabDanger {
+    min-height: 40px;
+    text-align: center;
+  }
+
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .inlineForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inlineField {
+    max-width: none;
+  }
+
+  .submitButton,
+  .submitDanger {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/**
+ * @section Validação
+ * Mensagens de erro e dicas; `composes` reaproveita `.fieldHint`.
+ */
+.errorMessage {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.fieldHint {
+  font-size: 0.75rem;
+  color: var(--text);
+  opacity: 0.7;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.hintSuccess {
+  composes: fieldHint;
+  color: var(--success);
+  opacity: 1;
+}
+
+.hintDanger {
+  composes: fieldHint;
+  color: var(--danger);
+  opacity: 1;
+}
+
+/**
+ * @section Desabilitado
+ * Botões durante envio ou com dados inválidos.
+ */
+.submitButton:disabled,
+.submitDanger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

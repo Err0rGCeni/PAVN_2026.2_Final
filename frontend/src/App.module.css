@@ -1,0 +1,82 @@
+/**
+ * @file App.module.css
+ * Layout principal da aplicação.
+ *
+ * Usado por `App.tsx`.
+ */
+
+/**
+ * @section Contêiner
+ * Coluna central com largura máxima de 1440px.
+ */
+.app {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/**
+ * @section Cabeçalho
+ * Tema à esquerda e estado da API à direita.
+ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+/**
+ * @section Navegação
+ * `.active` marca a página atual.
+ */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+}
+
+.navButton,
+.active {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    font: inherit;
+}
+
+.active {
+    font-weight: 700;
+    border-bottom: 2px solid currentColor;
+}
+
+/**
+ * @section Conteúdo
+ * Área da página exibida.
+ */
+.main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 2rem;
+}
+
+/**
+ * @section Telas estreitas
+ * Ajustes para larguras de até 424px.
+ */
+@media (max-width: 424px) {
+    .header,
+    .nav {
+        padding-inline: 1rem;
+    }
+
+    .main {
+        padding: 1rem;
+    }
+}

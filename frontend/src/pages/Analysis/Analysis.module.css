@@ -1,0 +1,53 @@
+/**
+ * @file pages/Analysis/Analysis.module.css
+ * Layout da página de análise.
+ *
+ * Usado por `Analysis.tsx`.
+ */
+
+/**
+ * @section Contêiner
+ * Empilha filtros, visualizações e tabela.
+ */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/**
+ * @section Filtros
+ * Instalação e período.
+ */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  max-width: 100%;
+}
+
+.control select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.625rem;
+  font: inherit;
+}
+
+/**
+ * @section Erros
+ * Falhas de carregamento.
+ */
+.error {
+  margin: 0 0 0.5rem;
+  color: var(--danger);
+  font-weight: 600;
+}
