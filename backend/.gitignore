@@ -1,0 +1,8 @@
+.obsidian/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+solar.db
+uploads/
+.env
