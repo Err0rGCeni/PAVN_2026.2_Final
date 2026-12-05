@@ -32,7 +32,7 @@ def read_solar_radiation(
     if past_days + forecast_days == 0:
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT,
-            "past_days e forecast_days não podem ser ambos zero",
+            messages.RADIATION_EMPTY_PERIOD,
         )
 
     plant = get_plant_or_404(session, plant_id)

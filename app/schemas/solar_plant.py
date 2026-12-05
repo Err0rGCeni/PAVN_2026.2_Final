@@ -19,8 +19,8 @@ class SolarPlantCreate(SolarPlantBase):
 class SolarPlantUpdate(SQLModel):
     """Dados para atualização parcial de uma instalação.
 
-    Todos os campos são opcionais, mas nenhum aceita `null`: omita o campo
-    para mantê-lo. Ao aplicar a atualização, use
+    Todos os campos são opcionais, mas nenhum aceita `null`: omitir o campo
+    para mantê-lo. Ao aplicar a atualização, usar
     `model_dump(exclude_unset=True)` para alterar somente o que o cliente
     enviou.
 
