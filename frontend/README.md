@@ -34,7 +34,7 @@ Abra http://localhost:5173.
 
 ### Configuração
 
-A URL da API vem de `VITE_API_URL` (padrão `http://localhost:8000`). Para mudar, copie `.env.example` para `.env.local` e reinicie o Vite.
+A URL da API vem de `VITE_API_URL` (padrão `http://localhost:8000`). Para mudar, copiar `.env.example` para `.env.local` e reiniciar o Vite.
 
 ### Outros comandos
 
