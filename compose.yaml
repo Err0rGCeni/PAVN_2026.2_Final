@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      SQLITE_FILE_PATH: /app/data/solar.db
+    volumes:
+      - solar-data:/app/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"   # mantém a origem já liberada no CORS
+    depends_on:
+      - backend
+
+volumes:
+  solar-data:

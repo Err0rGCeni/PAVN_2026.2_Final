@@ -56,6 +56,23 @@ npm run dev
 | http://localhost:5173 | Aplicação |
 | http://localhost:8000/docs | Documentação interativa da API |
 
+## Executar com Docker (opcional)
+
+Alternativa à execução manual. Com o Docker Desktop aberto, na raiz do repositório:
+
+```bash
+docker compose up --build -d   # inicia em segundo plano
+docker compose down            # encerra, mantendo os dados
+```
+
+Acessar http://localhost:5173 (aplicação) e http://localhost:8000/docs (API). O banco fica no volume `solar-data`, separado do `solar.db` da execução manual.
+
+> [!TIP]
+> No Windows, os containers ficarem no estado `Created` e não progrediram. Abrir o Docker Desktop como administrador solucionou.
+
+> [!WARNING]
+> `docker compose down -v` apaga o volume e todos os dados.
+
 ## Links
 
 - [Backend](./backend/README.md)

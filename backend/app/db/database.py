@@ -18,7 +18,7 @@ from sqlmodel import Session, SQLModel, create_engine
 # app/db/database.py -> parents[2] é a raiz do backend. Assim o arquivo do
 # banco fica sempre no mesmo lugar, independente de onde o uvicorn é executado.
 BASE_DIR: Path = Path(__file__).resolve().parents[2]
-SQLITE_FILE_PATH: Path = BASE_DIR / "solar.db"
+SQLITE_FILE_PATH: Path = Path(os.getenv("SQLITE_FILE_PATH", BASE_DIR / "solar.db"))
 SQLITE_URL: str = f"sqlite:///{SQLITE_FILE_PATH}"
 
 # Log das consultas SQL desativado por padrão; ative com SQL_ECHO=1.
